@@ -27,6 +27,12 @@ const meta = [
   },
   {
     n: '05',
+    href: 'https://jonde.kz/',
+    domain: 'jonde.kz',
+    access: 'live',
+  },
+  {
+    n: '06',
     href: 'https://api.jonde.kz/swagger-ui/index.html#/',
     domain: 'api.jonde.kz/swagger-ui',
     access: 'live',
@@ -46,7 +52,14 @@ const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly' }
 
     <ul class="projects__list">
       <li v-for="(p, i) in projects" :key="p.name" class="projects__row" v-reveal="i * 70">
-        <a :href="p.href" target="_blank" rel="noopener" class="projects__link">
+        <component
+          :is="p.access === 'restricted' ? 'div' : 'a'"
+          :href="p.access === 'restricted' ? undefined : p.href"
+          :target="p.access === 'restricted' ? undefined : '_blank'"
+          :rel="p.access === 'restricted' ? undefined : 'noopener'"
+          class="projects__link"
+          :class="{ 'projects__link--static': p.access === 'restricted' }"
+        >
           <span class="projects__num label">{{ p.n }}</span>
 
           <span class="projects__main">
@@ -67,9 +80,13 @@ const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly' }
             </span>
           </span>
 
-          <span class="projects__domain label">{{ p.domain }}</span>
-          <span class="projects__arrow" aria-hidden="true">↗</span>
-        </a>
+          <span v-if="p.access === 'restricted'" class="projects__domain projects__domain--confidential label">
+            {{ t('projects.confidential') }}
+          </span>
+          <span v-else class="projects__domain label">{{ p.domain }}</span>
+
+          <span v-if="p.access !== 'restricted'" class="projects__arrow" aria-hidden="true">↗</span>
+        </component>
       </li>
     </ul>
 
@@ -170,6 +187,11 @@ const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly' }
   color: var(--grey);
 }
 
+.projects__domain--confidential {
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
 .projects__arrow {
   font-size: 22px;
   transition: transform 0.35s var(--ease);
@@ -182,6 +204,14 @@ const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly' }
 
 .projects__link:hover {
   opacity: 0.6;
+}
+
+.projects__link--static {
+  cursor: default;
+}
+
+.projects__link--static:hover {
+  opacity: 1;
 }
 
 .projects__notes {

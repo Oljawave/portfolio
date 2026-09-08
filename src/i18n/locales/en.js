@@ -79,6 +79,7 @@ export default {
       restricted: 'Requires employee authorization',
       viewOnly: 'No public access — screenshots only, on Behance',
     },
+    confidential: 'Confidential',
     items: [
       {
         name: 'Bloooom',
@@ -99,6 +100,11 @@ export default {
         name: 'Welfare Management System',
         desc: 'Employee welfare management system for Kazakhmys Corporation mine sites — vital signs monitoring, PPE issuance, health data access.',
         tags: ['Vue.js', 'Kazakhmys', '11 modules'],
+      },
+      {
+        name: 'Jonde',
+        desc: 'Services marketplace — booking masters, tool and equipment rental, client and executor dashboards.',
+        tags: ['Vue 3', 'Marketplace', 'PWA'],
       },
       {
         name: 'Jonde · API',
