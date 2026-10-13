@@ -16,6 +16,11 @@ const links = computed(() => [
   { href: '#contact', label: t('nav.contact') },
 ])
 
+const resumes = computed(() => [
+  { href: '/resume/Gabdullin_Olzhas_CV_RU.pdf', label: 'CV RU', title: t('nav.resumeRu') },
+  { href: '/resume/Gabdullin_Olzhas_CV_EN.pdf', label: 'CV EN', title: t('nav.resumeEn') },
+])
+
 function onScroll() {
   scrolled.value = window.scrollY > 8
 }
@@ -47,6 +52,18 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
         <LanguageSwitch class="header__lang" />
 
+        <div class="header__resumes">
+          <a
+            v-for="r in resumes"
+            :key="r.href"
+            :href="r.href"
+            :title="r.title"
+            download
+            class="header__resume"
+            >{{ r.label }}</a
+          >
+        </div>
+
         <a href="mailto:gabdullin.olzhas1@gmail.com" class="header__cta">{{ t('nav.write') }}</a>
       </div>
 
@@ -76,6 +93,17 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       </nav>
       <div class="mobile-menu__footer">
         <LanguageSwitch variant="dark" />
+        <div class="mobile-menu__resumes">
+          <a
+            v-for="r in resumes"
+            :key="r.href"
+            :href="r.href"
+            :title="r.title"
+            download
+            class="mobile-menu__resume label"
+            >{{ r.label }}</a
+          >
+        </div>
         <span class="label">gabdullin.olzhas1@gmail.com</span>
         <span class="label">+7 (708) 517-64-91</span>
       </div>
@@ -182,6 +210,28 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   right: 0;
 }
 
+.header__resumes {
+  display: flex;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.header__resume {
+  padding: 6px 8px;
+  color: var(--grey);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.header__resume:hover {
+  color: var(--black);
+  border-color: var(--black);
+}
+
 .header__cta {
   font-size: 12px;
   font-weight: 500;
@@ -272,6 +322,23 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.mobile-menu__resumes {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.mobile-menu__resume {
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 2px;
+}
+
+.mobile-menu__resume:hover {
+  color: var(--white);
+  border-color: var(--white);
 }
 
 .mobile-menu__footer .label {

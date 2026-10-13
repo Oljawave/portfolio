@@ -3,7 +3,7 @@ import en from './locales/en'
 import ru from './locales/ru'
 import kk from './locales/kk'
 
-export const SUPPORTED_LOCALES = ['en', 'ru', 'kk']
+export const SUPPORTED_LOCALES = ['en', 'kk', 'ru']
 const STORAGE_KEY = 'locale'
 
 function getInitialLocale() {

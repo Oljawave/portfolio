@@ -12,6 +12,8 @@ export default {
     skills: 'Skills',
     contact: 'Contact',
     write: 'Get in touch',
+    resumeRu: 'Download resume (Russian)',
+    resumeEn: 'Download resume (English)',
   },
   hero: {
     badge: 'Portfolio — 2026',
@@ -24,6 +26,7 @@ export default {
     title: 'About me',
     p1: 'Frontend developer with 3+ years of experience building CRM systems, internal business platforms and responsive web applications on the Vue.js ecosystem — Vue 3, Nuxt.js, Pinia, Vue Router, Vite. I turn Figma designs into scalable component architecture, integrate REST APIs and optimize application performance.',
     p2: 'I also work as a UI/UX designer — delivered 80+ projects, combining engineering skills with product design expertise to build maintainable, high-quality interfaces.',
+    p3: 'I confidently weave AI tools into my workflow — Claude Code with custom Skills and agents, GitHub Copilot — to speed up development, code review, refactoring and routine automation, while staying in control of architecture and code quality.',
     stats: [
       { value: '3+', label: 'years in development' },
       { value: '80+', label: 'UI/UX projects' },
@@ -38,22 +41,26 @@ export default {
     educationText: 'Software Engineering — Astana IT University, Astana, Kazakhstan · 2024',
     jobs: [
       {
-        period: 'Aug 2024 — present',
-        role: 'Frontend Developer & UI/UX Designer',
+        period: 'Jun 2024 — Aug 2026',
+        role: 'Frontend Developer',
         company: 'KSI Factor LLP',
         points: [
-          'Built and maintain 3 production Vue 3 SPAs for an infrastructure service management platform: 240+ Vue components across 50+ pages (incidents, work planning, KPI dashboards, safety, reference data).',
-          'Designed an offline-first data layer (IndexedDB / Dexie, background sync, request interceptor) so field crews can work without network access.',
+          'Contributed to two production enterprise SPA platforms — Service 360 Ops and Service 360 Org — for managing requests, resources and service objects, including an offline-first PWA module for field staff.',
+          'Built and maintained frontend on Vue 3 (Composition API) with a feature-sliced architecture (features/shared/app); shipped 10+ functional modules — analytics dashboard, incidents, defects, inspections, repairs, KPIs, resource planning, safety.',
+          'Designed an offline-first architecture on IndexedDB (Dexie): local draft storage, a sync queue with retry logic and automatic replay on reconnect; set up PWA (vite-plugin-pwa, Workbox, Background Sync API).',
+          'Implemented an access/refresh token authentication flow with automatic token refresh via axios interceptors and role-based access control (RBAC) at the router and UI-component level; built a reusable library of 25+ UI components on top of Naive UI.',
+          'Integrated REST APIs with the backend and an external 1C system, implemented Excel export (ExcelJS/XLSX), state management with Pinia, and covered critical business logic with unit tests (Vitest).',
+          'Independently built a CRM system, Bloom Manager, for a flower business on Vue 3: order management, inventory tracking, branches and a business-metrics dashboard with Chart.js.',
         ],
       },
       {
-        period: 'Feb 2023 — Jul 2023',
-        role: 'Frontend Developer (Intern)',
+        period: 'Feb 2023 — Jun 2023',
+        role: 'Junior Frontend Developer',
         company: 'Kazakhmys Corporation LLP',
         points: [
-          'Built an Employee Welfare Management System on Vue.js for mine sites.',
-          'Created 11 functional modules, including a real-time vital signs monitoring dashboard.',
-          'Worked alongside a senior developer converting Figma designs into responsive Vue components.',
+          'Contributed to an internal enterprise employee self-service portal on Vue.js 3 — 10+ functional modules: authentication, personal dashboard, surveys, meal accounting, PPE issuance, labor safety, medical records, work clearance, employee requests, manager appointment booking, phone directory, admin panel and reporting.',
+          'Built UI components and pages on Vue.js 3 (Composition API), routing via Vue Router and state management with Vuex / Pinia; integrated frontend with the backend via REST API and Axios, implemented the authentication flow.',
+          'Designed the UI/UX of all core screens in Figma to match corporate branding and built responsive interfaces for various screen resolutions.',
         ],
       },
       {
@@ -61,9 +68,9 @@ export default {
         role: 'Graphic Designer',
         company: 'Colibri Agency',
         points: [
-          'Developed branding materials, web interfaces and marketing assets for commercial clients.',
-          'Delivered 80+ graphic and UI/UX design projects across various industries.',
-          'Created UI mockups and prototypes using Figma and Adobe Creative Suite.',
+          'Developed custom graphic solutions for corporate and commercial clients; delivered 80+ design projects — logos, banners, promotional materials, packaging, labels and brand elements.',
+          'Designed UI/UX for web projects: wireframes, UI concepts and visual systems, working alongside a senior developer on large digital projects.',
+          'Prepared design mockups and graphic assets for downstream frontend development using Adobe Photoshop, Illustrator, CorelDRAW and Figma.',
         ],
       },
     ],
@@ -74,17 +81,34 @@ export default {
     badges: {
       restricted: 'Corporate access',
       viewOnly: 'Behance only',
+      closed: 'No public link',
     },
     badgeTitles: {
       restricted: 'Requires employee authorization',
       viewOnly: 'No public access — screenshots only, on Behance',
+      closed: 'No public link available',
     },
     confidential: 'Confidential',
     items: [
       {
+        name: 'Jonde',
+        desc: 'Services marketplace — booking masters, tool and equipment rental, client and executor dashboards.',
+        tags: ['Vue 3', 'Marketplace', 'PWA'],
+      },
+      {
+        name: 'Jonde · API',
+        desc: 'Backend API designed and built with the help of AI tools — documented in Swagger UI.',
+        tags: ['Backend', 'REST API', 'AI-assisted'],
+      },
+      {
         name: 'Bloooom',
         desc: 'Production web platform — component architecture, REST API integration and a responsive interface.',
         tags: ['Vue 3', 'SPA', 'UI/UX'],
+      },
+      {
+        name: 'Bloooom · Telegram Bot',
+        desc: 'Built a Telegram bot and its Mini App — place and track orders right inside Telegram, no need to open the website.',
+        tags: ['Telegram Bot', 'Mini App', 'Vue 3'],
       },
       {
         name: 'DTJ · Org',
@@ -100,16 +124,6 @@ export default {
         name: 'Welfare Management System',
         desc: 'Employee welfare management system for Kazakhmys Corporation mine sites — vital signs monitoring, PPE issuance, health data access.',
         tags: ['Vue.js', 'Kazakhmys', '11 modules'],
-      },
-      {
-        name: 'Jonde',
-        desc: 'Services marketplace — booking masters, tool and equipment rental, client and executor dashboards.',
-        tags: ['Vue 3', 'Marketplace', 'PWA'],
-      },
-      {
-        name: 'Jonde · API',
-        desc: 'Backend API designed and built with the help of AI tools — documented in Swagger UI.',
-        tags: ['Backend', 'REST API', 'AI-assisted'],
       },
     ],
     notes: [

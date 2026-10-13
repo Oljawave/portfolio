@@ -6,36 +6,42 @@ import SectionHeading from './SectionHeading.vue'
 const { t, tm } = useI18n()
 
 const meta = [
-  { n: '01', href: 'https://app.bloooom.kz/', domain: 'app.bloooom.kz', access: 'live' },
   {
-    n: '02',
-    href: 'http://85.29.149.182:55580/dtj/org',
-    domain: '85.29.149.182 / dtj / org',
-    access: 'restricted',
-  },
-  {
-    n: '03',
-    href: 'http://85.29.149.182:55580/dtj/ops',
-    domain: '85.29.149.182 / dtj / ops',
-    access: 'restricted',
-  },
-  {
-    n: '04',
-    href: 'https://www.behance.net/olzhasgabdullin',
-    domain: 'behance.net/olzhasgabdullin',
-    access: 'view-only',
-  },
-  {
-    n: '05',
+    n: '01',
     href: 'https://jonde.kz/',
     domain: 'jonde.kz',
     access: 'live',
   },
   {
-    n: '06',
+    n: '02',
     href: 'https://api.jonde.kz/swagger-ui/index.html#/',
     domain: 'api.jonde.kz/swagger-ui',
     access: 'live',
+  },
+  { n: '03', href: 'https://app.bloooom.kz/', domain: 'app.bloooom.kz', access: 'live' },
+  {
+    n: '04',
+    href: null,
+    domain: 'Telegram · Mini App',
+    access: 'closed',
+  },
+  {
+    n: '05',
+    href: 'http://85.29.149.182:55580/dtj/org',
+    domain: '85.29.149.182 / dtj / org',
+    access: 'restricted',
+  },
+  {
+    n: '06',
+    href: 'http://85.29.149.182:55580/dtj/ops',
+    domain: '85.29.149.182 / dtj / ops',
+    access: 'restricted',
+  },
+  {
+    n: '07',
+    href: 'https://www.behance.net/olzhasgabdullin',
+    domain: 'behance.net/olzhasgabdullin',
+    access: 'view-only',
   },
 ]
 
@@ -43,7 +49,8 @@ const projects = computed(() =>
   meta.map((m, i) => ({ ...m, ...tm('projects.items')[i] })),
 )
 
-const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly' }
+const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly', closed: 'closed' }
+const staticAccess = ['restricted', 'closed']
 </script>
 
 <template>
@@ -53,12 +60,12 @@ const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly' }
     <ul class="projects__list">
       <li v-for="(p, i) in projects" :key="p.name" class="projects__row" v-reveal="i * 70">
         <component
-          :is="p.access === 'restricted' ? 'div' : 'a'"
-          :href="p.access === 'restricted' ? undefined : p.href"
-          :target="p.access === 'restricted' ? undefined : '_blank'"
-          :rel="p.access === 'restricted' ? undefined : 'noopener'"
+          :is="staticAccess.includes(p.access) ? 'div' : 'a'"
+          :href="staticAccess.includes(p.access) ? undefined : p.href"
+          :target="staticAccess.includes(p.access) ? undefined : '_blank'"
+          :rel="staticAccess.includes(p.access) ? undefined : 'noopener'"
           class="projects__link"
-          :class="{ 'projects__link--static': p.access === 'restricted' }"
+          :class="{ 'projects__link--static': staticAccess.includes(p.access) }"
         >
           <span class="projects__num label">{{ p.n }}</span>
 
@@ -85,7 +92,7 @@ const badgeKey = { restricted: 'restricted', 'view-only': 'viewOnly' }
           </span>
           <span v-else class="projects__domain label">{{ p.domain }}</span>
 
-          <span v-if="p.access !== 'restricted'" class="projects__arrow" aria-hidden="true">↗</span>
+          <span v-if="!staticAccess.includes(p.access)" class="projects__arrow" aria-hidden="true">↗</span>
         </component>
       </li>
     </ul>

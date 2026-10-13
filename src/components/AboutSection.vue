@@ -14,6 +14,8 @@ const { t, tm } = useI18n()
         {{ t('about.p1') }}
         <br /><br />
         {{ t('about.p2') }}
+        <br /><br />
+        {{ t('about.p3') }}
       </p>
 
       <dl class="about__stats">
