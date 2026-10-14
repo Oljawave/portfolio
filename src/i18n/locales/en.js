@@ -24,9 +24,11 @@ export default {
   about: {
     index: '01 / 06',
     title: 'About me',
-    p1: 'Frontend developer with 3+ years of experience building CRM systems, internal business platforms and responsive web applications on the Vue.js ecosystem — Vue 3, Nuxt.js, Pinia, Vue Router, Vite. I turn Figma designs into scalable component architecture, integrate REST APIs and optimize application performance.',
-    p2: 'I also work as a UI/UX designer — delivered 80+ projects, combining engineering skills with product design expertise to build maintainable, high-quality interfaces.',
-    p3: 'I confidently weave AI tools into my workflow — Claude Code with custom Skills and agents, GitHub Copilot — to speed up development, code review, refactoring and routine automation, while staying in control of architecture and code quality.',
+    paragraphs: [
+      "I'm a Frontend developer with 3+ years of experience, focused on the Vue ecosystem (Vue 3, Nuxt, Pinia, Vite). I specialize in complex internal products: CRM systems and business platforms.",
+      "My main strength is where engineering meets design. With 80+ UI/UX projects behind me, I understand designers well, don't need to ask about every pixel, and build interfaces that are convenient for users and easy to maintain in code.",
+      'I actively build AI tools into my work (Claude Code with custom agents, Copilot) — they help me get through routine work faster, do deep refactoring and spend more attention on architecture and quality.',
+    ],
     stats: [
       { value: '3+', label: 'years in development' },
       { value: '80+', label: 'UI/UX projects' },
@@ -89,11 +91,19 @@ export default {
       closed: 'No public link available',
     },
     confidential: 'Confidential',
+    more: 'Read more',
+    less: 'Show less',
+    gallery: { open: 'Open screenshot {n}', close: 'Close', prev: 'Previous', next: 'Next', alt: '{name} — screenshot {n}' },
     items: [
       {
         name: 'Jonde',
         desc: 'Services marketplace — booking masters, tool and equipment rental, client and executor dashboards.',
         tags: ['Vue 3', 'Marketplace', 'PWA'],
+      },
+      {
+        name: 'Jonde · Mobile App',
+        desc: 'A native marketplace app for iOS and Android — built without Swift, Kotlin or React Native. One Vue 3 codebase: the PWA is wrapped in a native shell with Capacitor, with device features accessed through its plugins. One codebase for the web and both mobile platforms.',
+        tags: ['Vue 3', 'Capacitor', 'PWA', 'iOS', 'Android'],
       },
       {
         name: 'Jonde · API',
@@ -151,11 +161,11 @@ export default {
     groups: [
       {
         title: 'Development',
-        items: ['JavaScript (ES6+)', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS'],
+        items: ['JavaScript (ES6+)', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS', 'PostgreSQL (SQL)'],
       },
       {
         title: 'Ecosystem & tools',
-        items: ['Pinia', 'Vue Router', 'Vite', 'REST API', 'Naive UI', 'IndexedDB / Dexie'],
+        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API', 'Naive UI', 'IndexedDB / Dexie', 'Claude Code'],
       },
       {
         title: 'Design',

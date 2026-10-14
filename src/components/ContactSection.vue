@@ -24,6 +24,7 @@ const socials = [
         <div class="contact__col" v-reveal="60">
           <span class="label">{{ t('contact.phoneLabel') }}</span>
           <a href="tel:+77085176491">+7 (708) 517-64-91</a>
+          <a href="https://t.me/ocnjandres" target="_blank" rel="noopener">Telegram · @ocnjandres</a>
         </div>
         <div class="contact__col" v-reveal="100">
           <span class="label">{{ t('contact.locationLabel') }}</span>

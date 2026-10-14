@@ -10,13 +10,9 @@ const { t, tm } = useI18n()
     <SectionHeading index="01 / 06" :title="t('about.title')" />
 
     <div class="about__grid">
-      <p class="about__text" v-reveal>
-        {{ t('about.p1') }}
-        <br /><br />
-        {{ t('about.p2') }}
-        <br /><br />
-        {{ t('about.p3') }}
-      </p>
+      <div class="about__text" v-reveal>
+        <p v-for="para in tm('about.paragraphs')" :key="para">{{ para }}</p>
+      </div>
 
       <dl class="about__stats">
         <div v-for="(s, i) in tm('about.stats')" :key="s.label" class="about__stat" v-reveal="i * 80">
@@ -41,11 +37,14 @@ const { t, tm } = useI18n()
 }
 
 .about__text {
-  font-size: clamp(18px, 2.4vw, 25px);
+  font-size: clamp(16px, 2vw, 21px);
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: -0.01em;
   max-width: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
 }
 
 .about__stats {

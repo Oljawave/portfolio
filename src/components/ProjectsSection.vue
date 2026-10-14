@@ -2,8 +2,58 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SectionHeading from './SectionHeading.vue'
+import ProjectGallery from './ProjectGallery.vue'
+import ProjectDesc from './ProjectDesc.vue'
 
 const { t, tm } = useI18n()
+
+const shots = import.meta.glob('../assets/images/*.webp', { eager: true, import: 'default' })
+const shot = (file, w, h) => ({ src: shots[`../assets/images/${file}.webp`], w, h })
+
+const galleries = {
+  '01': [
+    shot('jonde-1', 1715, 950),
+    shot('jonde-2', 1509, 947),
+    shot('jonde-3', 1592, 949),
+    shot('jonde-4', 1577, 950),
+    shot('jonde-5', 1563, 949),
+  ],
+  '02': [
+    shot('jonde-app-1', 2000, 1500),
+    shot('jonde-app-2', 1000, 1250),
+    shot('jonde-app-3', 1000, 1250),
+    shot('jonde-app-4', 1000, 1250),
+    shot('jonde-app-5', 1000, 1250),
+    shot('jonde-app-6', 1000, 1250),
+    shot('jonde-app-7', 1000, 1250),
+    shot('jonde-app-8', 1000, 1250),
+  ],
+  '03': [
+    shot('jonde-api-1', 1282, 877),
+    shot('jonde-api-2', 1359, 844),
+  ],
+  '04': [
+    shot('bloooom-1', 1096, 657),
+    shot('bloooom-2', 1005, 601),
+  ],
+  '05': [
+    shot('bloooom-tg-1', 390, 844),
+    shot('bloooom-tg-2', 390, 844),
+    shot('bloooom-tg-3', 390, 844),
+  ],
+  '06': [
+    shot('dtj-org-1', 1917, 947),
+    shot('dtj-org-2', 1918, 951),
+    shot('dtj-org-3', 1915, 951),
+    shot('dtj-org-4', 1915, 945),
+  ],
+  '07': [
+    shot('dtj-ops-1', 1917, 950),
+    shot('dtj-ops-2', 1916, 945),
+    shot('dtj-ops-3', 1913, 947),
+    shot('dtj-ops-4', 1914, 948),
+  ],
+}
 
 const meta = [
   {
@@ -14,31 +64,37 @@ const meta = [
   },
   {
     n: '02',
-    href: 'https://api.jonde.kz/swagger-ui/index.html#/',
-    domain: 'api.jonde.kz/swagger-ui',
+    href: 'https://apps.apple.com/kz/app/jonde/id6788039252',
+    domain: 'App Store',
     access: 'live',
   },
-  { n: '03', href: 'https://app.bloooom.kz/', domain: 'app.bloooom.kz', access: 'live' },
   {
-    n: '04',
+    n: '03',
+    href: null,
+    domain: 'REST API · Swagger',
+    access: 'closed',
+  },
+  { n: '04', href: 'https://app.bloooom.kz/', domain: 'app.bloooom.kz', access: 'live' },
+  {
+    n: '05',
     href: null,
     domain: 'Telegram · Mini App',
     access: 'closed',
   },
   {
-    n: '05',
+    n: '06',
     href: 'http://85.29.149.182:55580/dtj/org',
     domain: '85.29.149.182 / dtj / org',
     access: 'restricted',
   },
   {
-    n: '06',
+    n: '07',
     href: 'http://85.29.149.182:55580/dtj/ops',
     domain: '85.29.149.182 / dtj / ops',
     access: 'restricted',
   },
   {
-    n: '07',
+    n: '08',
     href: 'https://www.behance.net/olzhasgabdullin',
     domain: 'behance.net/olzhasgabdullin',
     access: 'view-only',
@@ -81,7 +137,7 @@ const staticAccess = ['restricted', 'closed']
                 {{ t(`projects.badges.${badgeKey[p.access]}`) }}
               </sup>
             </span>
-            <span class="projects__desc">{{ p.desc }}</span>
+            <ProjectDesc :text="p.desc" />
             <span class="projects__tags">
               <span v-for="tag in p.tags" :key="tag" class="label projects__tag">{{ tag }}</span>
             </span>
@@ -94,6 +150,8 @@ const staticAccess = ['restricted', 'closed']
 
           <span v-if="!staticAccess.includes(p.access)" class="projects__arrow" aria-hidden="true">↗</span>
         </component>
+
+        <ProjectGallery v-if="galleries[p.n]" :name="p.name" :images="galleries[p.n]" />
       </li>
     </ul>
 
@@ -169,13 +227,6 @@ const staticAccess = ['restricted', 'closed']
   border-style: dashed;
   color: var(--grey);
   border-color: var(--grey);
-}
-
-.projects__desc {
-  font-size: 14px;
-  color: #444;
-  line-height: 1.5;
-  max-width: 58ch;
 }
 
 .projects__tags {
