@@ -161,7 +161,7 @@ export default {
       },
       {
         title: 'Экожүйе және құралдар',
-        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API', 'Naive UI', 'IndexedDB / Dexie', 'Docker', 'Claude Code'],
+        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API', 'Naive UI', 'IndexedDB / Dexie', 'Docker', 'Vercel / Cloudflare / AWS', 'Claude Code'],
       },
       {
         title: 'Дизайн',
