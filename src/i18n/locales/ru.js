@@ -157,11 +157,11 @@ export default {
     groups: [
       {
         title: 'Разработка',
-        items: ['JavaScript (ES6+)', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS', 'PostgreSQL (SQL)'],
+        items: ['JavaScript (ES6+)', 'TypeScript', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS', 'PostgreSQL (SQL)'],
       },
       {
         title: 'Экосистема и инструменты',
-        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API', 'Naive UI', 'IndexedDB / Dexie', 'Claude Code'],
+        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API', 'Naive UI', 'IndexedDB / Dexie', 'Docker', 'Claude Code'],
       },
       {
         title: 'Дизайн',
