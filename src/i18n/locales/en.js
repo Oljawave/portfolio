@@ -39,12 +39,13 @@ export default {
   experience: {
     index: '02 / 06',
     title: 'Experience',
+    total: '2 years 8 months of experience',
     educationLabel: 'Education',
     educationText: 'Software Engineering — Astana IT University, Astana, Kazakhstan · 2024',
     jobs: [
       {
         period: 'Jun 2024 — Aug 2026',
-        role: 'Frontend Developer',
+        role: 'Middle Frontend Developer',
         company: 'KSI Factor LLP',
         points: [
           'Contributed to two production enterprise SPA platforms — Service 360 Ops and Service 360 Org — for managing requests, resources and service objects, including an offline-first PWA module for field staff.',
@@ -63,16 +64,6 @@ export default {
           'Contributed to an internal enterprise employee self-service portal on Vue.js 3 — 10+ functional modules: authentication, personal dashboard, surveys, meal accounting, PPE issuance, labor safety, medical records, work clearance, employee requests, manager appointment booking, phone directory, admin panel and reporting.',
           'Built UI components and pages on Vue.js 3 (Composition API), routing via Vue Router and state management with Vuex / Pinia; integrated frontend with the backend via REST API and Axios, implemented the authentication flow.',
           'Designed the UI/UX of all core screens in Figma to match corporate branding and built responsive interfaces for various screen resolutions.',
-        ],
-      },
-      {
-        period: 'Sep 2019 — Jul 2021',
-        role: 'Graphic Designer',
-        company: 'Colibri Agency',
-        points: [
-          'Developed custom graphic solutions for corporate and commercial clients; delivered 80+ design projects — logos, banners, promotional materials, packaging, labels and brand elements.',
-          'Designed UI/UX for web projects: wireframes, UI concepts and visual systems, working alongside a senior developer on large digital projects.',
-          'Prepared design mockups and graphic assets for downstream frontend development using Adobe Photoshop, Illustrator, CorelDRAW and Figma.',
         ],
       },
     ],
@@ -134,6 +125,11 @@ export default {
         name: 'Welfare Management System',
         desc: 'Employee welfare management system for Kazakhmys Corporation mine sites — vital signs monitoring, PPE issuance, health data access.',
         tags: ['Vue.js', 'Kazakhmys', '11 modules'],
+      },
+      {
+        name: 'RECCOM · CRM',
+        desc: 'A CRM system for RECCOM, a recruitment agency with 21 years of placing executives and experts in Kazakhstan and the CIS. Clients, vacancies and a candidate pipeline from first contact to offer, recruiter tasks and calendar, a database of 50,000+ resumes with full-text and AI search, networking and reports.',
+        tags: ['CRM', 'HR-tech', 'AI search'],
       },
     ],
     notes: [

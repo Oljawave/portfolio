@@ -14,7 +14,7 @@ function toggle(i) {
 
 <template>
   <section id="experience" class="wrap experience">
-    <SectionHeading index="02 / 06" :title="t('experience.title')" />
+    <SectionHeading index="02 / 06" :title="t('experience.title')" :note="t('experience.total')" />
 
     <ul class="experience__list">
       <li
