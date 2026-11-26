@@ -15,7 +15,7 @@ const links = computed(() => meta.map((m, i) => ({ ...m, ...tm('design.items')[i
 
 <template>
   <section id="design" class="wrap design">
-    <SectionHeading index="04 / 06" :title="t('design.title')" />
+    <SectionHeading index="05 / 07" :title="t('design.title')" />
 
     <div class="design__grid">
       <a

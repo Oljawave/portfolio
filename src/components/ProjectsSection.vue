@@ -121,7 +121,7 @@ const staticAccess = ['restricted', 'closed']
 
 <template>
   <section id="projects" class="wrap projects">
-    <SectionHeading index="03 / 06" :title="t('projects.title')" />
+    <SectionHeading index="03 / 07" :title="t('projects.title')" />
 
     <ul class="projects__list">
       <li v-for="(p, i) in projects" :key="p.name" class="projects__row" v-reveal="i * 70">

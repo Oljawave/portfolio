@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
@@ -8,6 +8,30 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
+
+const strip = ref(null)
+const canPrev = ref(false)
+const canNext = ref(false)
+
+function updateArrows() {
+  const el = strip.value
+  if (!el) return
+  canPrev.value = el.scrollLeft > 2
+  canNext.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 2
+}
+
+function scrollStrip(dir) {
+  const el = strip.value
+  el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' })
+}
+
+let resizeObserver
+onMounted(() => {
+  updateArrows()
+  resizeObserver = new ResizeObserver(updateArrows)
+  resizeObserver.observe(strip.value)
+})
+onBeforeUnmount(() => resizeObserver?.disconnect())
 
 const dialog = ref(null)
 const current = ref(0)
@@ -40,25 +64,47 @@ const alt = (i) => t('projects.gallery.alt', { name: props.name, n: i + 1 })
 
 <template>
   <div class="gallery">
-    <ul class="gallery__strip">
-      <li v-for="(img, i) in images" :key="img.src">
-        <button
-          type="button"
-          class="gallery__thumb"
-          :aria-label="t('projects.gallery.open', { n: i + 1 })"
-          @click="open(i)"
-        >
-          <img
-            :src="img.src"
-            :width="img.w"
-            :height="img.h"
-            :alt="alt(i)"
-            loading="lazy"
-            decoding="async"
-          />
-        </button>
-      </li>
-    </ul>
+    <div class="gallery__viewport">
+      <ul ref="strip" class="gallery__strip" @scroll.passive="updateArrows">
+        <li v-for="(img, i) in images" :key="img.src">
+          <button
+            type="button"
+            class="gallery__thumb"
+            :aria-label="t('projects.gallery.open', { n: i + 1 })"
+            @click="open(i)"
+          >
+            <img
+              :src="img.src"
+              :width="img.w"
+              :height="img.h"
+              :alt="alt(i)"
+              loading="lazy"
+              decoding="async"
+              @load="updateArrows"
+            />
+          </button>
+        </li>
+      </ul>
+
+      <button
+        v-show="canPrev"
+        type="button"
+        class="gallery__arrow gallery__arrow--prev"
+        :aria-label="t('projects.gallery.prev')"
+        @click="scrollStrip(-1)"
+      >
+        ←
+      </button>
+      <button
+        v-show="canNext"
+        type="button"
+        class="gallery__arrow gallery__arrow--next"
+        :aria-label="t('projects.gallery.next')"
+        @click="scrollStrip(1)"
+      >
+        →
+      </button>
+    </div>
 
     <dialog ref="dialog" class="lightbox" @keydown="onKey" @click="onBackdrop">
       <figure class="lightbox__figure">
@@ -99,8 +145,50 @@ const alt = (i) => t('projects.gallery.alt', { name: props.name, n: i + 1 })
   gap: 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.gallery__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__viewport {
+  position: relative;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  color: var(--black);
+  font-size: 18px;
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.gallery__arrow:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.gallery__arrow:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+.gallery__arrow--prev {
+  left: 8px;
+}
+
+.gallery__arrow--next {
+  right: 8px;
 }
 
 .gallery__strip li {

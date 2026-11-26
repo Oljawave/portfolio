@@ -13,7 +13,7 @@ const socials = [
 
 <template>
   <section id="contact" class="wrap contact">
-    <SectionHeading index="06 / 06" :title="t('contact.title')" />
+    <SectionHeading index="07 / 07" :title="t('contact.title')" />
 
     <div class="contact__body">
       <a href="mailto:gabdullin.olzhas1@gmail.com" class="contact__email" v-reveal>

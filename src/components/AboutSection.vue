@@ -7,7 +7,7 @@ const { t, tm } = useI18n()
 
 <template>
   <section id="about" class="wrap about">
-    <SectionHeading index="01 / 06" :title="t('about.title')" />
+    <SectionHeading index="01 / 07" :title="t('about.title')" />
 
     <div class="about__grid">
       <div class="about__text" v-reveal>

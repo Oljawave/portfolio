@@ -22,7 +22,7 @@ export default {
     scroll: 'Жұмыстарды көру',
   },
   about: {
-    index: '01 / 06',
+    index: '01 / 07',
     title: 'Мен туралы',
     paragraphs: [
       'Мен Vue экожүйесіне (Vue 3, Nuxt, Pinia, Vite) бағытталған, 3 жылдан астам тәжірибесі бар Frontend-әзірлеушімін. Күрделі ішкі өнімдерге маманданамын: CRM жүйелері мен бизнес-платформалар.',
@@ -37,7 +37,7 @@ export default {
     ],
   },
   experience: {
-    index: '02 / 06',
+    index: '02 / 07',
     title: 'Жұмыс тәжірибесі',
     total: '2 жыл 8 ай тәжірибе',
     educationLabel: 'Білім',
@@ -69,7 +69,7 @@ export default {
     ],
   },
   projects: {
-    index: '03 / 06',
+    index: '03 / 07',
     title: 'Жобалар',
     badges: {
       restricted: 'Corporate access',
@@ -137,8 +137,17 @@ export default {
       '** Welfare Management System — жалпыға қолжетімділік жоқ, жоба NDA бойынша жабық; тек Behance-тегі скриншоттарды көруге болады.',
     ],
   },
+  freelance: {
+    index: '04 / 07',
+    title: 'Фриланс',
+    items: [
+      { name: 'Madiyar', desc: 'Үйлену тойы фотографының портфолио-сайты: жұмыстар, қызметтер және түсірілімге жазылу.' },
+      { name: 'Jaryq Cut', desc: 'Бейнені автомонтаждауға арналған десктоп-қосымшаның лендингі: дыбыс бойынша синхрондау және ақауды іздеу.' },
+      { name: 'Jonde', desc: 'Клиенттер мен шеберлерге арналған қызметтер маркетплейсінің лендингі, қазақ және орыс тілдерінде.' },
+    ],
+  },
   design: {
-    index: '04 / 06',
+    index: '05 / 07',
     title: 'Тағы жұмыстар',
     items: [
       {
@@ -152,16 +161,16 @@ export default {
     ],
   },
   skills: {
-    index: '05 / 06',
+    index: '06 / 07',
     title: 'Дағдылар',
     groups: [
       {
         title: 'Әзірлеу',
-        items: ['JavaScript (ES6+)', 'TypeScript', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS', 'PostgreSQL (SQL)'],
+        items: ['JavaScript (ES6+)', 'TypeScript', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS', 'PostgreSQL (SQL) / Supabase'],
       },
       {
         title: 'Экожүйе және құралдар',
-        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API', 'Naive UI', 'IndexedDB / Dexie', 'Docker', 'Vercel / Cloudflare / AWS', 'Claude Code'],
+        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API / Postman', 'Naive UI', 'IndexedDB / Dexie', 'Docker', 'Vercel / Cloudflare / AWS', 'Claude Code'],
       },
       {
         title: 'Дизайн',
@@ -174,7 +183,7 @@ export default {
     ],
   },
   contact: {
-    index: '06 / 06',
+    index: '07 / 07',
     title: 'Байланыс',
     phoneLabel: 'Телефон',
     locationLabel: 'Орналасқан жері',

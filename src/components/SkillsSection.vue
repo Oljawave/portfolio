@@ -7,7 +7,7 @@ const { t, tm } = useI18n()
 
 <template>
   <section id="skills" class="wrap skills">
-    <SectionHeading index="05 / 06" :title="t('skills.title')" />
+    <SectionHeading index="06 / 07" :title="t('skills.title')" />
 
     <div class="skills__grid">
       <div v-for="(g, i) in tm('skills.groups')" :key="g.title" class="skills__group" v-reveal="i * 70">

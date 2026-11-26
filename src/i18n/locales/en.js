@@ -22,7 +22,7 @@ export default {
     scroll: 'View work',
   },
   about: {
-    index: '01 / 06',
+    index: '01 / 07',
     title: 'About me',
     paragraphs: [
       "I'm a Frontend developer with 3+ years of experience, focused on the Vue ecosystem (Vue 3, Nuxt, Pinia, Vite). I specialize in complex internal products: CRM systems and business platforms.",
@@ -37,7 +37,7 @@ export default {
     ],
   },
   experience: {
-    index: '02 / 06',
+    index: '02 / 07',
     title: 'Experience',
     total: '2 years 8 months of experience',
     educationLabel: 'Education',
@@ -69,7 +69,7 @@ export default {
     ],
   },
   projects: {
-    index: '03 / 06',
+    index: '03 / 07',
     title: 'Projects',
     badges: {
       restricted: 'Corporate access',
@@ -137,8 +137,17 @@ export default {
       '** Welfare Management System — no public access, the project is under NDA; screenshots only, on Behance.',
     ],
   },
+  freelance: {
+    index: '04 / 07',
+    title: 'Freelance',
+    items: [
+      { name: 'Madiyar', desc: 'Portfolio website for a wedding photographer: work, services and booking.' },
+      { name: 'Jaryq Cut', desc: 'Landing page for a desktop app that auto-edits video: audio sync and defect detection.' },
+      { name: 'Jonde', desc: 'Landing page for a services marketplace, for clients and pros, in Kazakh and Russian.' },
+    ],
+  },
   design: {
-    index: '04 / 06',
+    index: '05 / 07',
     title: 'More work',
     items: [
       {
@@ -152,16 +161,16 @@ export default {
     ],
   },
   skills: {
-    index: '05 / 06',
+    index: '06 / 07',
     title: 'Skills',
     groups: [
       {
         title: 'Development',
-        items: ['JavaScript (ES6+)', 'TypeScript', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS', 'PostgreSQL (SQL)'],
+        items: ['JavaScript (ES6+)', 'TypeScript', 'Vue.js (Vue 3)', 'Nuxt.js', 'HTML5', 'CSS3 / SCSS', 'PostgreSQL (SQL) / Supabase'],
       },
       {
         title: 'Ecosystem & tools',
-        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API', 'Naive UI', 'IndexedDB / Dexie', 'Docker', 'Vercel / Cloudflare / AWS', 'Claude Code'],
+        items: ['Pinia', 'Vue Router', 'Vite', 'Axios', 'REST API / Postman', 'Naive UI', 'IndexedDB / Dexie', 'Docker', 'Vercel / Cloudflare / AWS', 'Claude Code'],
       },
       {
         title: 'Design',
@@ -174,7 +183,7 @@ export default {
     ],
   },
   contact: {
-    index: '06 / 06',
+    index: '07 / 07',
     title: 'Contact',
     phoneLabel: 'Phone',
     locationLabel: 'Location',
