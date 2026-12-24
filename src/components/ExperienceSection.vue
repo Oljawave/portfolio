@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SectionHeading from './SectionHeading.vue'
+import aituLogo from '../assets/images/aitu-logo.webp'
 
 const { t, tm } = useI18n()
 
@@ -42,7 +43,18 @@ function toggle(i) {
 
     <div class="experience__edu" v-reveal>
       <span class="label">{{ t('experience.educationLabel') }}</span>
-      <p>{{ t('experience.educationText') }}</p>
+      <div class="experience__edu-row">
+        <img
+          :src="aituLogo"
+          width="510"
+          height="262"
+          alt="Astana IT University"
+          class="experience__edu-logo"
+          loading="lazy"
+          decoding="async"
+        />
+        <p>{{ t('experience.educationText') }}</p>
+      </div>
     </div>
   </section>
 </template>
@@ -154,6 +166,19 @@ function toggle(i) {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.experience__edu-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.experience__edu-logo {
+  display: block;
+  height: 56px;
+  width: auto;
 }
 
 .experience__edu p {
