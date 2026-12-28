@@ -5,6 +5,7 @@ import SectionHeading from './SectionHeading.vue'
 import madiyar from '../assets/images/freelance-madiyar.webp'
 import jaryq from '../assets/images/freelance-jaryq.webp'
 import jonde from '../assets/images/freelance-jonde-landing.webp'
+import serpin from '../assets/images/freelance-serpin.webp'
 
 const { t, tm } = useI18n()
 
@@ -12,6 +13,7 @@ const meta = [
   { href: 'https://madiyar-sayabek.vercel.app/', domain: 'madiyar-sayabek.vercel.app', img: madiyar },
   { href: 'https://jaryq-cut.vercel.app/', domain: 'jaryq-cut.vercel.app', img: jaryq },
   { href: 'https://jonde.kz/', domain: 'jonde.kz', img: jonde },
+  { href: 'https://oljawave.vercel.app/', domain: 'oljawave.vercel.app', img: serpin },
 ]
 
 const sites = computed(() => meta.map((m, i) => ({ ...m, ...tm('freelance.items')[i] })))
@@ -126,12 +128,6 @@ const sites = computed(() => meta.map((m, i) => ({ ...m, ...tm('freelance.items'
 @media (min-width: 700px) {
   .freelance__grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1100px) {
-  .freelance__grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 </style>

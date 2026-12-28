@@ -139,11 +139,12 @@ export default {
   },
   freelance: {
     index: '04 / 07',
-    title: 'Freelance',
+    title: 'Freelance & personal projects',
     items: [
       { name: 'Madiyar', desc: 'Portfolio website for a wedding photographer: work, services and booking.' },
       { name: 'Jaryq Cut', desc: 'Landing page for a desktop app that auto-edits video: audio sync and defect detection.' },
       { name: 'Jonde', desc: 'Landing page for a services marketplace, for clients and pros, in Kazakh and Russian.' },
+      { name: 'Serpin', desc: 'Workout and nutrition diary: weekly plan, calories from a photo and AI coach tips. Installs on your phone like an app.' },
     ],
   },
   design: {
