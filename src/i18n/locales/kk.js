@@ -9,6 +9,7 @@ export default {
     about: 'Мен туралы',
     experience: 'Тәжірибе',
     projects: 'Жобалар',
+    freelance: 'Фриланс',
     skills: 'Дағдылар',
     contact: 'Байланыс',
     write: 'Хабарласу',
@@ -22,7 +23,6 @@ export default {
     scroll: 'Жұмыстарды көру',
   },
   about: {
-    index: '01 / 07',
     title: 'Мен туралы',
     paragraphs: [
       'Мен Vue экожүйесіне (Vue 3, Nuxt, Pinia, Vite) бағытталған, 3 жылдан астам тәжірибесі бар Frontend-әзірлеушімін. Күрделі ішкі өнімдерге маманданамын: CRM жүйелері мен бизнес-платформалар.',
@@ -37,7 +37,6 @@ export default {
     ],
   },
   experience: {
-    index: '02 / 07',
     title: 'Жұмыс тәжірибесі',
     total: '2 жыл 8 ай тәжірибе',
     educationLabel: 'Білім',
@@ -69,19 +68,9 @@ export default {
     ],
   },
   projects: {
-    index: '03 / 07',
     title: 'Жобалар',
-    badges: {
-      restricted: 'Corporate access',
-      viewOnly: 'Тек Behance-те',
-      closed: 'Сілтемесі жоқ',
-    },
-    badgeTitles: {
-      restricted: 'Қызметкер авторизациясын талап етеді',
-      viewOnly: 'Жалпыға қолжетімділік жоқ — тек Behance-тегі скриншоттар',
-      closed: 'Жалпыға қолжетімді сілтеме жоқ',
-    },
-    confidential: 'Құпия',
+    open: '{place} ашу',
+    noLink: 'Жария сілтеме жоқ.',
     more: 'Толығырақ',
     less: 'Жасыру',
     gallery: { open: '{n}-скриншотты ашу', close: 'Жабу', prev: 'Артқа', next: 'Алға', alt: '{name} — скриншот {n}' },
@@ -133,12 +122,11 @@ export default {
       },
     ],
     notes: [
-      '* DTJ Org / DTJ Ops — тапсырыс беруші компанияның авторизацияланған қызметкерлеріне ғана қолжетімді ішкі корпоративтік платформалар.',
-      '** Welfare Management System — жалпыға қолжетімділік жоқ, жоба NDA бойынша жабық; тек Behance-тегі скриншоттарды көруге болады.',
+      'DTJ Org / DTJ Ops — тапсырыс беруші компанияның авторизацияланған қызметкерлеріне ғана қолжетімді ішкі корпоративтік платформалар.',
+      'Welfare Management System — жалпыға қолжетімділік жоқ, жоба NDA бойынша жабық; тек Behance-тегі скриншоттарды көруге болады.',
     ],
   },
   freelance: {
-    index: '04 / 07',
     title: 'Фриланс және жеке жобалар',
     items: [
       { name: 'Madiyar', desc: 'Үйлену тойы фотографының портфолио-сайты: жұмыстар, қызметтер және түсірілімге жазылу.' },
@@ -148,7 +136,6 @@ export default {
     ],
   },
   design: {
-    index: '05 / 07',
     title: 'Тағы жұмыстар',
     items: [
       {
@@ -162,7 +149,6 @@ export default {
     ],
   },
   skills: {
-    index: '06 / 07',
     title: 'Дағдылар',
     groups: [
       {
@@ -184,16 +170,16 @@ export default {
     ],
   },
   contact: {
-    index: '07 / 07',
     title: 'Байланыс',
     phoneLabel: 'Телефон',
     locationLabel: 'Орналасқан жері',
     locationValue: 'Астана, Қазақстан',
     socialsLabel: 'Әлеуметтік желілер',
+    resumeLabel: 'Түйіндеме',
   },
   footer: {
     rights: 'Olzhas Gabdullin',
-    top: 'Жоғарыға ↑',
+    top: 'Жоғары',
   },
   lang: {
     en: 'EN',

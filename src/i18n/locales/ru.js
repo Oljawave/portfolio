@@ -9,6 +9,7 @@ export default {
     about: 'Обо мне',
     experience: 'Опыт',
     projects: 'Проекты',
+    freelance: 'Фриланс',
     skills: 'Навыки',
     contact: 'Контакты',
     write: 'Написать',
@@ -22,7 +23,6 @@ export default {
     scroll: 'Смотреть работы',
   },
   about: {
-    index: '01 / 07',
     title: 'Обо мне',
     paragraphs: [
       'Я Frontend-разработчик с 3+ годами опыта и фокусом на экосистему Vue (Vue 3, Nuxt, Pinia, Vite). Специализируюсь на сложных внутренних продуктах: CRM-системах и бизнес-платформах.',
@@ -37,7 +37,6 @@ export default {
     ],
   },
   experience: {
-    index: '02 / 07',
     title: 'Опыт работы',
     total: '2 года 8 месяцев опыта',
     educationLabel: 'Образование',
@@ -69,19 +68,9 @@ export default {
     ],
   },
   projects: {
-    index: '03 / 07',
     title: 'Проекты',
-    badges: {
-      restricted: 'Corporate access',
-      viewOnly: 'Только Behance',
-      closed: 'Без ссылки',
-    },
-    badgeTitles: {
-      restricted: 'Требует авторизации сотрудника',
-      viewOnly: 'Публичного доступа нет — только скриншоты на Behance',
-      closed: 'Публичной ссылки нет',
-    },
-    confidential: 'Конфиденциально',
+    open: 'Открыть {place}',
+    noLink: 'Публичной ссылки нет.',
     more: 'Подробнее',
     less: 'Свернуть',
     gallery: { open: 'Открыть скриншот {n}', close: 'Закрыть', prev: 'Назад', next: 'Вперёд', alt: '{name} — скриншот {n}' },
@@ -133,12 +122,11 @@ export default {
       },
     ],
     notes: [
-      '* DTJ Org / DTJ Ops — внутренние корпоративные платформы, доступ к которым открыт только авторизованным сотрудникам компании-заказчика.',
-      '** Welfare Management System — публичного доступа нет, проект закрыт NDA; посмотреть можно только скриншоты на Behance.',
+      'DTJ Org / DTJ Ops — внутренние корпоративные платформы, доступ к которым открыт только авторизованным сотрудникам компании-заказчика.',
+      'Welfare Management System — публичного доступа нет, проект закрыт NDA; посмотреть можно только скриншоты на Behance.',
     ],
   },
   freelance: {
-    index: '04 / 07',
     title: 'Фриланс и личные проекты',
     items: [
       { name: 'Madiyar', desc: 'Сайт-портфолио свадебного фотографа: работы, услуги и запись на съёмку.' },
@@ -148,7 +136,6 @@ export default {
     ],
   },
   design: {
-    index: '05 / 07',
     title: 'Ещё работы',
     items: [
       {
@@ -162,7 +149,6 @@ export default {
     ],
   },
   skills: {
-    index: '06 / 07',
     title: 'Навыки',
     groups: [
       {
@@ -179,21 +165,21 @@ export default {
       },
       {
         title: 'Языки',
-        items: ['Казахский — родной', 'Русский — родной / свободно', 'Английский — C1 / свободно'],
+        items: ['Казахский — родной', 'Русский — носитель / свободно', 'Английский — C1 / свободно'],
       },
     ],
   },
   contact: {
-    index: '07 / 07',
     title: 'Контакты',
     phoneLabel: 'Телефон',
     locationLabel: 'Локация',
     locationValue: 'Астана, Казахстан',
     socialsLabel: 'Соцсети',
+    resumeLabel: 'Резюме',
   },
   footer: {
     rights: 'Olzhas Gabdullin',
-    top: 'Наверх ↑',
+    top: 'Наверх',
   },
   lang: {
     en: 'EN',

@@ -1,69 +1,42 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import SectionHeading from './SectionHeading.vue'
 
 const { t, tm } = useI18n()
 </script>
 
 <template>
-  <section id="skills" class="wrap skills">
-    <SectionHeading index="06 / 07" :title="t('skills.title')" />
-
-    <div class="skills__grid">
-      <div v-for="(g, i) in tm('skills.groups')" :key="g.title" class="skills__group" v-reveal="i * 70">
-        <span class="label skills__group-title">{{ g.title }}</span>
-        <ul class="skills__items">
-          <li v-for="item in g.items" :key="item">{{ item }}</li>
-        </ul>
-      </div>
+  <section id="skills" class="section skills-section">
+    <div class="wrap">
+      <h2 class="title">{{ t('skills.title') }}</h2>
+      <dl class="skills">
+        <div v-for="g in tm('skills.groups')" :key="g.title" class="split skills__group">
+          <dt>{{ g.title }}</dt>
+          <dd>{{ g.items.join(', ') }}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>
 
 <style scoped>
-.skills {
-  padding-bottom: 40px;
+.skills-section {
+  padding-top: 0;
 }
 
-.skills__grid {
-  margin-top: 8px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-  padding: 40px 0;
+.skills {
+  margin-top: clamp(32px, 4vw, 56px);
 }
 
 .skills__group {
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
-  padding-top: 20px;
+  gap: 8px 56px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.45;
 }
 
-.skills__group-title {
-  display: block;
-  margin-bottom: 16px;
-}
-
-.skills__items {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skills__items li {
-  font-size: clamp(17px, 2vw, 21px);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-@media (min-width: 700px) {
-  .skills__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1100px) {
-  .skills__grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.skills__group dt {
+  font-family: var(--display);
+  font-weight: 600;
 }
 </style>

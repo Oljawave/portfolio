@@ -9,6 +9,7 @@ export default {
     about: 'About',
     experience: 'Experience',
     projects: 'Projects',
+    freelance: 'Freelance',
     skills: 'Skills',
     contact: 'Contact',
     write: 'Get in touch',
@@ -22,7 +23,6 @@ export default {
     scroll: 'View work',
   },
   about: {
-    index: '01 / 07',
     title: 'About me',
     paragraphs: [
       "I'm a Frontend developer with 3+ years of experience, focused on the Vue ecosystem (Vue 3, Nuxt, Pinia, Vite). I specialize in complex internal products: CRM systems and business platforms.",
@@ -37,7 +37,6 @@ export default {
     ],
   },
   experience: {
-    index: '02 / 07',
     title: 'Experience',
     total: '2 years 8 months of experience',
     educationLabel: 'Education',
@@ -69,19 +68,9 @@ export default {
     ],
   },
   projects: {
-    index: '03 / 07',
     title: 'Projects',
-    badges: {
-      restricted: 'Corporate access',
-      viewOnly: 'Behance only',
-      closed: 'No public link',
-    },
-    badgeTitles: {
-      restricted: 'Requires employee authorization',
-      viewOnly: 'No public access — screenshots only, on Behance',
-      closed: 'No public link available',
-    },
-    confidential: 'Confidential',
+    open: 'Open {place}',
+    noLink: 'No public link.',
     more: 'Read more',
     less: 'Show less',
     gallery: { open: 'Open screenshot {n}', close: 'Close', prev: 'Previous', next: 'Next', alt: '{name} — screenshot {n}' },
@@ -133,12 +122,11 @@ export default {
       },
     ],
     notes: [
-      '* DTJ Org / DTJ Ops — internal corporate platforms; access is limited to authorized employees of the client company.',
-      '** Welfare Management System — no public access, the project is under NDA; screenshots only, on Behance.',
+      'DTJ Org / DTJ Ops — internal corporate platforms; access is limited to authorized employees of the client company.',
+      'Welfare Management System — no public access, the project is under NDA; screenshots only, on Behance.',
     ],
   },
   freelance: {
-    index: '04 / 07',
     title: 'Freelance & personal projects',
     items: [
       { name: 'Madiyar', desc: 'Portfolio website for a wedding photographer: work, services and booking.' },
@@ -148,7 +136,6 @@ export default {
     ],
   },
   design: {
-    index: '05 / 07',
     title: 'More work',
     items: [
       {
@@ -162,7 +149,6 @@ export default {
     ],
   },
   skills: {
-    index: '06 / 07',
     title: 'Skills',
     groups: [
       {
@@ -184,16 +170,16 @@ export default {
     ],
   },
   contact: {
-    index: '07 / 07',
     title: 'Contact',
     phoneLabel: 'Phone',
     locationLabel: 'Location',
     locationValue: 'Astana, Kazakhstan',
     socialsLabel: 'Socials',
+    resumeLabel: 'CV',
   },
   footer: {
     rights: 'Olzhas Gabdullin',
-    top: 'Back to top ↑',
+    top: 'Back to top',
   },
   lang: {
     en: 'EN',

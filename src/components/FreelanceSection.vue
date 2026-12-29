@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import SectionHeading from './SectionHeading.vue'
+import DeviceMockup from './DeviceMockup.vue'
 import madiyar from '../assets/images/freelance-madiyar.webp'
 import jaryq from '../assets/images/freelance-jaryq.webp'
 import jonde from '../assets/images/freelance-jonde-landing.webp'
@@ -13,121 +13,118 @@ const meta = [
   { href: 'https://madiyar-sayabek.vercel.app/', domain: 'madiyar-sayabek.vercel.app', img: madiyar },
   { href: 'https://jaryq-cut.vercel.app/', domain: 'jaryq-cut.vercel.app', img: jaryq },
   { href: 'https://jonde.kz/', domain: 'jonde.kz', img: jonde },
-  { href: 'https://oljawave.vercel.app/', domain: 'oljawave.vercel.app', img: serpin },
+  { href: 'https://oljawave.vercel.app/', domain: 'oljawave.vercel.app', img: serpin, mockup: true },
 ]
-
 const sites = computed(() => meta.map((m, i) => ({ ...m, ...tm('freelance.items')[i] })))
+
+const profiles = ['https://www.behance.net/olzhasgabdullin', 'https://github.com/Oljawave/']
+const more = computed(() => profiles.map((href, i) => ({ href, ...tm('design.items')[i] })))
 </script>
 
 <template>
-  <section id="freelance" class="wrap freelance">
-    <SectionHeading index="04 / 07" :title="t('freelance.title')" />
+  <section id="freelance" class="section">
+    <div class="wrap">
+      <h2 class="title">{{ t('freelance.title') }}</h2>
 
-    <ul class="freelance__grid">
-      <li v-for="(s, i) in sites" :key="s.href" v-reveal="i * 80">
-        <a :href="s.href" target="_blank" rel="noopener" class="freelance__card">
-          <span class="freelance__shot">
-            <img :src="s.img" width="1440" height="900" :alt="s.name" loading="lazy" decoding="async" />
-          </span>
-          <span class="freelance__top">
-            <span class="freelance__name">{{ s.name }}</span>
-            <span class="freelance__arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="freelance__desc">{{ s.desc }}</span>
-          <span class="freelance__domain label">{{ s.domain }}</span>
-        </a>
-      </li>
-    </ul>
+      <ul class="sites">
+        <li v-for="s in sites" :key="s.href">
+          <a :href="s.href" target="_blank" rel="noopener" class="site">
+            <span class="site__stage">
+              <img v-if="s.mockup" :src="s.img" width="1440" height="900" :alt="s.name" loading="lazy" decoding="async" />
+              <DeviceMockup v-else :img="{ src: s.img, w: 1440, h: 900 }" :alt="s.name" />
+            </span>
+            <span class="site__name">{{ s.name }}</span>
+            <span>{{ s.desc }}</span>
+            <span class="link">{{ s.domain }}</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="split more">
+        <h3 class="more__title">{{ t('design.title') }}</h3>
+        <ul class="more__list">
+          <li v-for="m in more" :key="m.href">
+            <a :href="m.href" target="_blank" rel="noopener" class="link more__link">{{ m.title }}</a>
+            <p>{{ m.desc }}</p>
+          </li>
+        </ul>
+      </div>
+    </div>
   </section>
 </template>
 
 <style scoped>
-.freelance {
-  padding-bottom: 40px;
-}
-
-.freelance__grid {
-  margin-top: 8px;
-  padding: 40px 0;
+.sites {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px 24px;
+  gap: 56px 32px;
+  margin-top: clamp(40px, 5vw, 72px);
 }
 
-.freelance__card {
+@media (min-width: 760px) {
+  .sites {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 80px;
+  }
+}
+
+.site {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-.freelance__shot {
-  display: block;
+.site__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  margin-bottom: 8px;
-  transition: border-color 0.3s var(--ease);
+  container-type: size;
+  margin-bottom: 14px;
+  background: var(--stage);
 }
 
-.freelance__shot img {
+.site__stage > img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 0.6s var(--ease);
 }
 
-.freelance__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+.site__name {
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-.freelance__name {
-  font-size: clamp(20px, 2.4vw, 26px);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+.site:hover .link {
+  text-decoration-thickness: 3px;
 }
 
-.freelance__arrow {
-  font-size: 20px;
-  transition: transform 0.35s var(--ease);
+.more {
+  margin-top: clamp(72px, 9vw, 120px);
 }
 
-.freelance__desc {
-  font-size: 14px;
-  color: #444;
-  line-height: 1.5;
+.more__title {
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.freelance__domain {
-  text-transform: none;
-  letter-spacing: 0.04em;
+.more__list {
+  display: grid;
+  gap: 32px;
 }
 
-.freelance__card:hover .freelance__shot {
-  border-color: var(--black);
+.more__link {
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.35;
 }
 
-.freelance__card:hover .freelance__shot img {
-  transform: scale(1.03);
-}
-
-.freelance__card:hover .freelance__arrow {
-  transform: translate(4px, -4px);
-}
-
-.freelance__card:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 4px;
-}
-
-@media (min-width: 700px) {
-  .freelance__grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (min-width: 600px) {
+  .more__list {
+    grid-template-columns: 1fr 1fr;
   }
 }
 </style>

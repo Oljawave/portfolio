@@ -1,76 +1,92 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import SectionHeading from './SectionHeading.vue'
+import { resumes } from '../utils/resumes'
 
 const { t } = useI18n()
+const year = new Date().getFullYear()
 
 const socials = [
   { label: 'GitHub', href: 'https://github.com/Oljawave/' },
   { label: 'Behance', href: 'https://www.behance.net/olzhasgabdullin' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/olzhas-gabdullin' },
 ]
+const resumeKeys = { ru: 'nav.resumeRu', en: 'nav.resumeEn' }
 </script>
 
 <template>
-  <section id="contact" class="wrap contact">
-    <SectionHeading index="07 / 07" :title="t('contact.title')" />
-
-    <div class="contact__body">
-      <a href="mailto:gabdullin.olzhas1@gmail.com" class="contact__email" v-reveal>
-        gabdullin.olzhas1<span class="contact__email-at">@</span>gmail.com
-      </a>
+  <section id="contact" class="section contact">
+    <div class="wrap">
+      <h2 class="title">{{ t('contact.title') }}</h2>
+      <a href="mailto:gabdullin.olzhas1@gmail.com" class="contact__email">gabdullin.olzhas1@gmail.com</a>
 
       <div class="contact__grid">
-        <div class="contact__col" v-reveal="60">
-          <span class="label">{{ t('contact.phoneLabel') }}</span>
-          <a href="tel:+77085176491">+7 (708) 517-64-91</a>
-          <a href="https://t.me/ocnjandres" target="_blank" rel="noopener">Telegram · @ocnjandres</a>
+        <div class="contact__col">
+          <h3>{{ t('contact.phoneLabel') }}</h3>
+          <a href="tel:+77085176491" class="link">+7 (708) 517-64-91</a>
+          <a href="https://t.me/ocnjandres" target="_blank" rel="noopener" class="link">Telegram @ocnjandres</a>
         </div>
-        <div class="contact__col" v-reveal="100">
-          <span class="label">{{ t('contact.locationLabel') }}</span>
-          <span>{{ t('contact.locationValue') }}</span>
+        <div class="contact__col">
+          <h3>{{ t('contact.socialsLabel') }}</h3>
+          <a v-for="s in socials" :key="s.label" :href="s.href" target="_blank" rel="noopener" class="link">{{ s.label }}</a>
         </div>
-        <div class="contact__col" v-reveal="140">
-          <span class="label">{{ t('contact.socialsLabel') }}</span>
-          <div class="contact__socials">
-            <a v-for="s in socials" :key="s.label" :href="s.href" target="_blank" rel="noopener">{{
-              s.label
-            }}</a>
-          </div>
+        <div class="contact__col">
+          <h3>{{ t('contact.resumeLabel') }}</h3>
+          <a v-for="r in resumes" :key="r.lang" :href="r.href" download class="link">{{ t(resumeKeys[r.lang]) }}</a>
+        </div>
+        <div class="contact__col">
+          <h3>{{ t('contact.locationLabel') }}</h3>
+          <p>{{ t('contact.locationValue') }}</p>
         </div>
       </div>
+
+      <footer class="contact__footer">
+        <span>© {{ year }} {{ t('footer.rights') }}</span>
+        <a href="#top" class="link">{{ t('footer.top') }}</a>
+      </footer>
     </div>
   </section>
 </template>
 
 <style scoped>
 .contact {
-  padding-bottom: 60px;
-}
-
-.contact__body {
-  padding: 8px 0 40px;
+  border-top: 1px solid var(--line);
+  padding-bottom: 36px;
 }
 
 .contact__email {
   display: block;
-  font-size: clamp(26px, 6.4vw, 68px);
-  font-weight: 700;
+  width: fit-content;
+  margin-top: clamp(28px, 4vw, 48px);
+  font-size: clamp(22px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.03em;
-  padding: 40px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
-  word-break: break-word;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
 }
 
-.contact__email-at {
-  color: var(--grey);
+.contact__email:hover {
+  text-decoration-thickness: 5px;
 }
 
 .contact__grid {
-  margin-top: 40px;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 40px 32px;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+@media (min-width: 600px) {
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .contact__grid {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
 }
 
 .contact__col {
@@ -79,41 +95,18 @@ const socials = [
   gap: 10px;
 }
 
-.contact__col a,
-.contact__col span:not(.label) {
+.contact__col h3 {
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 400;
+  color: var(--grey);
 }
 
-.contact__col a {
-  width: fit-content;
-  position: relative;
-}
-
-.contact__col a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: -2px;
-  height: 1px;
-  background: var(--black);
-  transition: right 0.35s var(--ease);
-}
-
-.contact__col a:hover::after {
-  right: 0;
-}
-
-.contact__socials {
+.contact__footer {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-@media (min-width: 700px) {
-  .contact__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: clamp(72px, 9vw, 128px);
+  color: var(--grey);
 }
 </style>

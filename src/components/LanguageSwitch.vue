@@ -2,15 +2,11 @@
 import { useI18n } from 'vue-i18n'
 import { setLocale, SUPPORTED_LOCALES } from '@/i18n'
 
-defineProps({
-  variant: { type: String, default: 'light' },
-})
-
 const { locale, t } = useI18n()
 </script>
 
 <template>
-  <div class="lang" :class="`lang--${variant}`">
+  <div class="lang">
     <button
       v-for="l in SUPPORTED_LOCALES"
       :key="l"
@@ -18,6 +14,7 @@ const { locale, t } = useI18n()
       :class="{ 'is-active': locale === l }"
       @click="setLocale(l)"
       type="button"
+      :aria-pressed="locale === l"
     >
       {{ t(`lang.${l}`) }}
     </button>
@@ -26,41 +23,25 @@ const { locale, t } = useI18n()
 
 <style scoped>
 .lang {
+  font-size: 16px;
   display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  margin-left: -10px;
 }
 
 .lang__item {
-  padding: 6px 8px;
+  min-height: 44px;
+  padding: 0 10px;
   color: var(--grey);
-  transition: color 0.25s var(--ease);
 }
 
-.lang--light .lang__item.is-active {
-  color: var(--black);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.lang--light .lang__item:hover {
+.lang__item.is-active,
+.lang__item:hover {
   color: var(--black);
 }
 
-.lang--dark .lang__item {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.lang--dark .lang__item.is-active {
-  color: var(--white);
+.lang__item.is-active {
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.lang--dark .lang__item:hover {
-  color: var(--white);
+  text-underline-offset: 0.35em;
 }
 </style>

@@ -1,34 +1,48 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import DeviceMockup from './DeviceMockup.vue'
 
 const props = defineProps({
   name: { type: String, required: true },
   images: { type: Array, required: true },
+  // Images that are already mockups go on the stage without a frame
+  framed: { type: Boolean, default: true },
 })
 
 const { t } = useI18n()
 
-const strip = ref(null)
-const canPrev = ref(false)
-const canNext = ref(false)
+const PER_SLIDE = 3
 
-function updateArrows() {
+// Landscape shots get a slide each, portrait ones stand side by side
+const slides = computed(() => {
+  const out = []
+  props.images.forEach((img, index) => {
+    const portrait = img.h > img.w
+    const last = out.at(-1)
+    if (portrait && last?.portrait && last.shots.length < PER_SLIDE) last.shots.push({ ...img, index })
+    else out.push({ portrait, shots: [{ ...img, index }] })
+  })
+  return out
+})
+
+const strip = ref(null)
+const slide = ref(0)
+
+function updateSlide() {
   const el = strip.value
-  if (!el) return
-  canPrev.value = el.scrollLeft > 2
-  canNext.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 2
+  if (el?.clientWidth) slide.value = Math.round(el.scrollLeft / el.clientWidth)
 }
 
 function scrollStrip(dir) {
   const el = strip.value
-  el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' })
+  el.scrollTo({ left: (slide.value + dir) * el.clientWidth, behavior: 'smooth' })
 }
 
 let resizeObserver
 onMounted(() => {
-  updateArrows()
-  resizeObserver = new ResizeObserver(updateArrows)
+  updateSlide()
+  resizeObserver = new ResizeObserver(updateSlide)
   resizeObserver.observe(strip.value)
 })
 onBeforeUnmount(() => resizeObserver?.disconnect())
@@ -64,41 +78,38 @@ const alt = (i) => t('projects.gallery.alt', { name: props.name, n: i + 1 })
 
 <template>
   <div class="gallery">
-    <div class="gallery__viewport">
-      <ul ref="strip" class="gallery__strip" @scroll.passive="updateArrows">
-        <li v-for="(img, i) in images" :key="img.src">
-          <button
-            type="button"
-            class="gallery__thumb"
-            :aria-label="t('projects.gallery.open', { n: i + 1 })"
-            @click="open(i)"
-          >
-            <img
-              :src="img.src"
-              :width="img.w"
-              :height="img.h"
-              :alt="alt(i)"
-              loading="lazy"
-              decoding="async"
-              @load="updateArrows"
-            />
-          </button>
-        </li>
-      </ul>
+    <ul ref="strip" class="gallery__strip" @scroll.passive="updateSlide">
+      <li v-for="(s, i) in slides" :key="i" class="gallery__slide">
+        <button
+          v-for="img in s.shots"
+          :key="img.src"
+          type="button"
+          class="gallery__shot"
+          :class="{ 'gallery__shot--art': !framed, 'gallery__shot--third': !framed && s.portrait }"
+          :aria-label="t('projects.gallery.open', { n: img.index + 1 })"
+          @click="open(img.index)"
+        >
+          <DeviceMockup v-if="framed" :img="img" :type="s.portrait ? 'phone' : 'laptop'" :alt="alt(img.index)" />
+          <img v-else :src="img.src" :width="img.w" :height="img.h" :alt="alt(img.index)" loading="lazy" decoding="async" />
+        </button>
+      </li>
+    </ul>
 
+    <div v-if="slides.length > 1" class="gallery__nav">
+      <span class="gallery__count">{{ slide + 1 }} / {{ slides.length }}</span>
       <button
-        v-show="canPrev"
         type="button"
-        class="gallery__arrow gallery__arrow--prev"
+        class="gallery__arrow"
+        :disabled="slide === 0"
         :aria-label="t('projects.gallery.prev')"
         @click="scrollStrip(-1)"
       >
         ←
       </button>
       <button
-        v-show="canNext"
         type="button"
-        class="gallery__arrow gallery__arrow--next"
+        class="gallery__arrow"
+        :disabled="slide === slides.length - 1"
         :aria-label="t('projects.gallery.next')"
         @click="scrollStrip(1)"
       >
@@ -115,7 +126,7 @@ const alt = (i) => t('projects.gallery.alt', { name: props.name, n: i + 1 })
           :alt="alt(current)"
           class="lightbox__img"
         />
-        <figcaption class="lightbox__caption label">
+        <figcaption class="lightbox__caption">
           {{ name }} · {{ current + 1 }} / {{ images.length }}
         </figcaption>
       </figure>
@@ -137,91 +148,107 @@ const alt = (i) => t('projects.gallery.alt', { name: props.name, n: i + 1 })
 
 <style scoped>
 .gallery {
-  padding: 0 0 30px;
+  min-width: 0;
 }
 
 .gallery__strip {
   display: flex;
-  gap: 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  background: var(--stage);
 }
 
 .gallery__strip::-webkit-scrollbar {
   display: none;
 }
 
-.gallery__viewport {
-  position: relative;
+.gallery__slide {
+  flex: 0 0 100%;
+  aspect-ratio: 3 / 2;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.gallery__shot {
+  display: block;
+  cursor: zoom-in;
+}
+
+.gallery__shot:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: -6px;
+}
+
+.gallery__shot--art {
+  height: 100%;
+}
+
+.gallery__shot--third {
+  height: 88%;
+}
+
+.gallery__shot--art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* These files have wide empty margins around the phone */
+.gallery__shot--third {
+  width: 33.33cqw;
+  margin: 0 -4.2cqw;
+}
+
+.gallery__shot--third img {
+  object-fit: cover;
+}
+
+.gallery__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.gallery__count {
+  margin-right: auto;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
 }
 
 .gallery__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: var(--white);
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--black);
   color: var(--black);
-  font-size: 18px;
+  font-size: 21px;
   transition:
     background 0.3s var(--ease),
-    color 0.3s var(--ease);
+    color 0.3s var(--ease),
+    opacity 0.3s var(--ease);
 }
 
-.gallery__arrow:hover {
+.gallery__arrow:hover:not(:disabled) {
   background: var(--black);
   color: var(--white);
 }
 
+.gallery__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .gallery__arrow:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 2px;
-}
-
-.gallery__arrow--prev {
-  left: 8px;
-}
-
-.gallery__arrow--next {
-  right: 8px;
-}
-
-.gallery__strip li {
-  flex-shrink: 0;
-  scroll-snap-align: start;
-}
-
-.gallery__thumb {
-  display: block;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  overflow: hidden;
-  cursor: zoom-in;
-  transition: border-color 0.3s var(--ease);
-}
-
-.gallery__thumb img {
-  display: block;
-  height: 140px;
-  width: auto;
-  transition: transform 0.5s var(--ease);
-}
-
-.gallery__thumb:hover {
-  border-color: var(--black);
-}
-
-.gallery__thumb:hover img {
-  transform: scale(1.03);
-}
-
-.gallery__thumb:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 2px;
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
 }
 
 .lightbox {
@@ -263,7 +290,7 @@ const alt = (i) => t('projects.gallery.alt', { name: props.name, n: i + 1 })
 }
 
 .lightbox__caption {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--grey-on-black);
 }
 
 .lightbox__btn {
@@ -303,12 +330,12 @@ const alt = (i) => t('projects.gallery.alt', { name: props.name, n: i + 1 })
 }
 
 @media (min-width: 760px) {
-  .gallery {
-    padding-left: 50px;
+  .gallery__slide {
+    aspect-ratio: 16 / 10;
   }
 
-  .gallery__thumb img {
-    height: 180px;
+  .gallery__shot--third {
+    height: 100%;
   }
 
   .lightbox__img {

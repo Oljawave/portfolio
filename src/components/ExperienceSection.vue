@@ -1,201 +1,118 @@
 <script setup>
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import SectionHeading from './SectionHeading.vue'
 import aituLogo from '../assets/images/aitu-logo.webp'
+import factorLogo from '../assets/images/factor-logo.svg'
+import kazakhmysLogo from '../assets/images/kazakhmys-logo.svg'
+
+const PREVIEW = 2
+// Same order as experience.jobs
+const logos = [
+  { src: factorLogo, w: 3130, h: 890 },
+  { src: kazakhmysLogo, w: 1024, h: 374 },
+]
 
 const { t, tm } = useI18n()
-
-const openIndex = ref(0)
+const open = ref([])
 
 function toggle(i) {
-  openIndex.value = openIndex.value === i ? -1 : i
+  open.value = open.value.includes(i) ? open.value.filter((n) => n !== i) : [...open.value, i]
 }
+const pointsOf = (job, i) => (open.value.includes(i) ? job.points : job.points.slice(0, PREVIEW))
 </script>
 
 <template>
-  <section id="experience" class="wrap experience">
-    <SectionHeading index="02 / 07" :title="t('experience.title')" :note="t('experience.total')" />
+  <section id="experience" class="section">
+    <div class="wrap">
+      <h2 class="title">{{ t('experience.title') }}</h2>
+      <p class="experience__total">{{ t('experience.total') }}</p>
 
-    <ul class="experience__list">
-      <li
-        v-for="(job, i) in tm('experience.jobs')"
-        :key="job.company"
-        class="experience__row"
-        v-reveal="i * 60"
-      >
-        <button class="experience__head" @click="toggle(i)" :aria-expanded="openIndex === i">
-          <span class="experience__period label">{{ job.period }}</span>
-          <span class="experience__titles">
-            <span class="experience__role">{{ job.role }}</span>
-            <span class="experience__company label">{{ job.company }}</span>
-          </span>
-          <span class="experience__toggle" :class="{ 'is-open': openIndex === i }">+</span>
-        </button>
-
-        <div class="experience__body" :class="{ 'is-open': openIndex === i }">
-          <ul class="experience__points">
-            <li v-for="p in job.points" :key="p">{{ p }}</li>
-          </ul>
+      <article v-for="(job, i) in tm('experience.jobs')" :key="job.company" class="split job">
+        <div>
+          <h3 class="job__role">{{ job.role }}</h3>
+          <p>{{ job.company }}</p>
+          <p class="job__period">{{ job.period }}</p>
+          <img :src="logos[i].src" :width="logos[i].w" :height="logos[i].h" :alt="job.company" class="job__logo" />
         </div>
-      </li>
-    </ul>
+        <div>
+          <ul class="job__points">
+            <li v-for="p in pointsOf(job, i)" :key="p">{{ p }}</li>
+          </ul>
+          <button
+            v-if="job.points.length > PREVIEW"
+            type="button"
+            class="link job__toggle"
+            :aria-expanded="open.includes(i)"
+            @click="toggle(i)"
+          >
+            {{ open.includes(i) ? t('projects.less') : t('projects.more') }}
+          </button>
+        </div>
+      </article>
 
-    <div class="experience__edu" v-reveal>
-      <span class="label">{{ t('experience.educationLabel') }}</span>
-      <div class="experience__edu-row">
-        <img
-          :src="aituLogo"
-          width="510"
-          height="262"
-          alt="Astana IT University"
-          class="experience__edu-logo"
-          loading="lazy"
-          decoding="async"
-        />
-        <p>{{ t('experience.educationText') }}</p>
+      <div class="split job">
+        <h3 class="job__role">{{ t('experience.educationLabel') }}</h3>
+        <div class="edu">
+          <img :src="aituLogo" width="510" height="262" alt="Astana IT University" loading="lazy" decoding="async" />
+          <p>{{ t('experience.educationText') }}</p>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.experience {
-  padding-bottom: 40px;
+.experience__total {
+  margin-top: 16px;
+  font-size: clamp(20px, 1.8vw, 25px);
+  color: var(--grey);
 }
 
-.experience__list {
-  margin-top: 8px;
+.job {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
 }
 
-.experience__row {
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.experience__row:last-child {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.experience__head {
-  width: 100%;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 16px;
-  padding: 26px 0;
-  text-align: left;
-}
-
-.experience__period {
-  white-space: nowrap;
-  min-width: 130px;
-}
-
-.experience__titles {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.experience__role {
-  font-size: clamp(18px, 2.6vw, 26px);
+.job__role {
+  margin-bottom: 8px;
+  font-size: clamp(24px, 2.2vw, 31px);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-.experience__toggle {
-  font-size: 22px;
-  font-weight: 300;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--black);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.35s var(--ease);
-  flex-shrink: 0;
+.job__period {
+  color: var(--grey);
 }
 
-.experience__toggle.is-open {
-  transform: rotate(135deg);
-}
-
-.experience__body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s var(--ease);
-}
-
-.experience__body.is-open {
-  grid-template-rows: 1fr;
-}
-
-.experience__body > * {
-  overflow: hidden;
-}
-
-.experience__points {
-  padding: 0 0 28px 146px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 68ch;
-}
-
-.experience__points li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #333;
-}
-
-.experience__points li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 6px;
-  height: 1px;
-  background: var(--black);
-}
-
-.experience__edu {
-  margin-top: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.experience__edu-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.experience__edu-logo {
+.job__logo {
   display: block;
-  height: 56px;
   width: auto;
+  height: 44px;
+  margin-top: 20px;
 }
 
-.experience__edu p {
-  font-size: 16px;
+.job__points {
+  display: grid;
+  gap: 20px;
+  max-width: 40em;
 }
 
-@media (max-width: 640px) {
-  .experience__head {
-    grid-template-columns: 1fr auto;
-  }
-  .experience__period {
-    grid-column: 1 / -1;
-    order: -1;
-    min-width: 0;
-  }
-  .experience__points {
-    padding-left: 0;
-  }
+.job__toggle {
+  margin-top: 24px;
+}
+
+.edu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+}
+
+.edu img {
+  display: block;
+  width: auto;
+  height: 68px;
 }
 </style>

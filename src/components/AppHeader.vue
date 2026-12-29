@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LanguageSwitch from './LanguageSwitch.vue'
+import { resumes } from '../utils/resumes'
 
 const { t } = useI18n()
 
@@ -12,13 +13,9 @@ const links = computed(() => [
   { href: '#about', label: t('nav.about') },
   { href: '#experience', label: t('nav.experience') },
   { href: '#projects', label: t('nav.projects') },
+  { href: '#freelance', label: t('nav.freelance') },
   { href: '#skills', label: t('nav.skills') },
   { href: '#contact', label: t('nav.contact') },
-])
-
-const resumes = computed(() => [
-  { href: '/resume/Gabdullin_Olzhas_CV_RU.pdf', label: 'CV RU', title: t('nav.resumeRu') },
-  { href: '/resume/Gabdullin_Olzhas_CV_EN.pdf', label: 'CV EN', title: t('nav.resumeEn') },
 ])
 
 function onScroll() {
@@ -36,8 +33,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 <template>
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
-      <span>{{ t('marquee') }}</span>
-      <span>{{ t('marquee') }}</span>
+      <span v-for="n in 6" :key="n">{{ t('marquee') }}</span>
     </div>
   </div>
 
@@ -57,10 +53,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
             v-for="r in resumes"
             :key="r.href"
             :href="r.href"
-            :title="r.title"
+            :title="t(r.lang === 'ru' ? 'nav.resumeRu' : 'nav.resumeEn')"
             download
             class="header__resume"
-            >{{ r.label }}</a
+            >CV {{ r.lang.toUpperCase() }}</a
           >
         </div>
 
@@ -92,20 +88,20 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         >
       </nav>
       <div class="mobile-menu__footer">
-        <LanguageSwitch variant="dark" />
+        <LanguageSwitch />
         <div class="mobile-menu__resumes">
           <a
             v-for="r in resumes"
             :key="r.href"
             :href="r.href"
-            :title="r.title"
+            :title="t(r.lang === 'ru' ? 'nav.resumeRu' : 'nav.resumeEn')"
             download
-            class="mobile-menu__resume label"
-            >{{ r.label }}</a
+            class="mobile-menu__resume"
+            >CV {{ r.lang.toUpperCase() }}</a
           >
         </div>
-        <span class="label">gabdullin.olzhas1@gmail.com</span>
-        <span class="label">+7 (708) 517-64-91</span>
+        <a href="mailto:gabdullin.olzhas1@gmail.com">gabdullin.olzhas1@gmail.com</a>
+        <a href="tel:+77085176491">+7 (708) 517-64-91</a>
       </div>
     </div>
   </transition>
@@ -129,9 +125,9 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 .marquee__track {
   display: flex;
   white-space: nowrap;
-  animation: marquee 26s linear infinite;
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  animation: marquee 78s linear infinite;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   font-weight: 500;
 }
 
@@ -150,8 +146,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
+  background: var(--white);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s var(--ease);
 }
@@ -168,30 +163,30 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .header__logo {
-  font-size: 12px;
+  font-family: var(--display);
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.3;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
 .header__right {
   display: none;
   align-items: center;
-  gap: 32px;
+  gap: 22px;
 }
 
 .header__nav {
   display: flex;
-  gap: 32px;
+  gap: 24px;
 }
 
 .header__link {
   position: relative;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  white-space: nowrap;
   padding-bottom: 3px;
 }
 
@@ -213,9 +208,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 .header__resumes {
   display: flex;
   gap: 2px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.08em;
 }
 
 .header__resume {
@@ -233,12 +227,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .header__cta {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   border: 1px solid var(--black);
-  padding: 10px 20px;
+  padding: 9px 20px;
   transition:
     background 0.3s var(--ease),
     color 0.3s var(--ease);
@@ -282,7 +274,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   transform: rotate(-45deg);
 }
 
-@media (min-width: 860px) {
+@media (min-width: 1260px) {
   .header__right {
     display: flex;
   }
@@ -294,13 +286,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 .mobile-menu {
   position: fixed;
   inset: 0;
-  z-index: 55;
-  background: var(--black);
-  color: var(--white);
+  z-index: 45;
+  overflow-y: auto;
+  background: var(--white);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 110px clamp(20px, 6vw, 64px) 48px;
+  gap: 32px;
+  padding: calc(var(--header) + 16px) clamp(20px, 5vw, 64px) 36px;
 }
 
 .mobile-menu__nav {
@@ -310,12 +303,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .mobile-menu__nav a {
-  font-size: clamp(32px, 9vw, 56px);
+  font-family: var(--display);
+  font-size: 32px;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--line);
 }
 
 .mobile-menu__footer {
@@ -331,21 +325,11 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .mobile-menu__resume {
-  color: rgba(255, 255, 255, 0.7);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  padding-bottom: 2px;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
 }
 
-.mobile-menu__resume:hover {
-  color: var(--white);
-  border-color: var(--white);
-}
-
-.mobile-menu__footer .label {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-@media (min-width: 860px) {
+@media (min-width: 1260px) {
   .mobile-menu {
     display: none;
   }

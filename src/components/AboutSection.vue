@@ -1,76 +1,60 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import SectionHeading from './SectionHeading.vue'
 
 const { t, tm } = useI18n()
 </script>
 
 <template>
-  <section id="about" class="wrap about">
-    <SectionHeading index="01 / 07" :title="t('about.title')" />
-
-    <div class="about__grid">
-      <div class="about__text" v-reveal>
-        <p v-for="para in tm('about.paragraphs')" :key="para">{{ para }}</p>
-      </div>
-
-      <dl class="about__stats">
-        <div v-for="(s, i) in tm('about.stats')" :key="s.label" class="about__stat" v-reveal="i * 80">
-          <dt class="about__stat-value">{{ s.value }}</dt>
-          <dd class="about__stat-label label">{{ s.label }}</dd>
+  <section id="about" class="section about">
+    <div class="wrap split">
+      <h2 class="title">{{ t('about.title') }}</h2>
+      <div>
+        <div class="about__text">
+          <p v-for="para in tm('about.paragraphs')" :key="para">{{ para }}</p>
         </div>
-      </dl>
+        <ul class="about__stats">
+          <li v-for="s in tm('about.stats')" :key="s.label">
+            <strong>{{ s.value }}</strong> {{ s.label }}
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 .about {
-  padding-bottom: 40px;
-}
-
-.about__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 56px;
-  padding: 48px 0 40px;
+  background: var(--stage);
 }
 
 .about__text {
-  font-size: clamp(16px, 2vw, 21px);
-  font-weight: 400;
+  display: grid;
+  gap: 1.1em;
+  max-width: 34em;
+  font-size: clamp(19px, 1.7vw, 23px);
   line-height: 1.5;
-  letter-spacing: -0.01em;
-  max-width: 62ch;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5em;
 }
 
 .about__stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px 24px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+  line-height: 1.35;
 }
 
-.about__stat {
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
-  padding-top: 14px;
-}
-
-.about__stat-value {
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 700;
+.about__stats strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(32px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-.about__stat-label {
-  margin-top: 4px;
-}
-
-@media (min-width: 860px) {
-  .about__grid {
-    grid-template-columns: 1.4fr 1fr;
+@media (min-width: 760px) {
+  .about__stats {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 </style>

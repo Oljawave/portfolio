@@ -36,11 +36,12 @@ const { t } = useI18n()
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: 130px;
+  padding-top: calc(var(--header) + 28px);
   padding-bottom: 40px;
 }
 
 .hero__inner {
+  width: 100%;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -56,7 +57,7 @@ const { t } = useI18n()
   margin: auto 0;
   padding: 40px 0;
   font-weight: 800;
-  line-height: 0.86;
+  line-height: 0.9;
   letter-spacing: -0.03em;
   font-size: clamp(56px, 13vw, 190px);
   text-transform: uppercase;
@@ -67,8 +68,10 @@ const { t } = useI18n()
 }
 
 .hero__line--outline {
-  -webkit-text-stroke: 1.5px var(--black);
-  color: transparent;
+  /* The fill is painted over the inner half of the stroke and hides overlapping glyph contours */
+  -webkit-text-stroke: 3px var(--black);
+  paint-order: stroke fill;
+  color: var(--white);
 }
 
 .hero__bottom {
@@ -80,7 +83,7 @@ const { t } = useI18n()
 }
 
 .hero__role {
-  font-size: clamp(15px, 2vw, 19px);
+  font-size: clamp(18px, 2vw, 22px);
   font-weight: 400;
   line-height: 1.3;
 }
